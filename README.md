@@ -20,7 +20,7 @@
 <img src="https://img.shields.io/badge/CSS-663399.svg?style=flat-square&logo=CSS&logoColor=white" alt="CSS">
 
 </div>
-</div>
+
 <br clear="right">
 
 ---
@@ -39,8 +39,13 @@
 	- [⭐ Getting Started](#-getting-started)
 		- [🌟 Prerequisites](#-prerequisites)
 		- [💫 Installation](#-installation)
+			- [📥 For Users (Windows)](#-for-users-windows)
+			- [👨‍💻 For Developers (Source Code)](#-for-developers-source-code)
 		- [⚡ Usage](#-usage)
-		- [🌠 Testing](#-testing)
+			- [1. Initial Configuration 🛠️](#1-initial-configuration-️)
+			- [2. Get your Spotify Credentials 🔑](#2-get-your-spotify-credentials-)
+			- [3. Connect \& Authorize 🔗](#3-connect--authorize-)
+			- [4. Enjoy! 🎧](#4-enjoy-)
 	- [🌓 Contributing](#-contributing)
 	- [🌕 License](#-license)
 	- [✨ Acknowledgments](#-acknowledgments)
@@ -252,44 +257,56 @@ This project requires the following dependencies:
 
 ### 💫 Installation
 
-Build  from the source and intsall dependencies:
+#### 📥 For Users (Windows)
+No coding required! Just download and run:
+
+1. **Go to Releases:** Click the button below to visit the download page:  
+   [![Download Latest Release](https://img.shields.io/github/v/release/SugusGamberra/spotifyWidgetEscritorio?label=Download%20Latest%20Release&style=for-the-badge&color=2ea44f)](https://github.com/SugusGamberra/spotifyWidgetEscritorio/releases/latest)
+
+2. **Download the file:** Under the **"Assets"** section, download the file ending in `.exe` (e.g., `Spotify-Widget-Setup.exe`).
+
+3. **Install:** Double-click the downloaded file. Windows might ask for permission (SmartScreen) — just click "More info" > "Run anyway" (since it's a signed open-source app).
+
+---
+
+#### 👨‍💻 For Developers (Source Code)
+If you want to modify the code or build it yourself:
 
 1. **Clone the repository:**
-
-    ```sh
-    ❯ git clone ../
-    ```
-
-2. **Navigate to the project directory:**
-
-    ```sh
-    ❯ cd 
-    ```
-
-3. **Install the dependencies:**
-
-
-	```sh
-	❯ npm install
+   ```sh
+   git clone [https://github.com/SugusGamberra/spotifyWidgetEscritorio.git](https://github.com/SugusGamberra/spotifyWidgetEscritorio.git)
+   ```
+2. **Install dependencies:**
+	```bash
+	npm install
 	```
+3. **Run locally:**
+   ```bash
+   npm start
+   ```
 
 ### ⚡ Usage
 
-Run the project with:
+Once you have installed the application using the `.exe` file, follow these steps to connect your Spotify account:
 
-**Using [npm](https://www.npmjs.com/):**
-```sh
-npm start
-```
+#### 1. Initial Configuration 🛠️
+On the first launch, you will see a settings screen asking for your **Client ID** and **Client Secret**.
 
-### 🌠 Testing
+#### 2. Get your Spotify Credentials 🔑
+To get these keys, you need to register a generic app in the Spotify Developer Dashboard:
+1. Go to [Spotify for Developers](https://developer.spotify.com/dashboard) and log in.
+2. Click on **"Create App"**.
+3. Give it a name (e.g., "My Desktop Widget") and description.
+4. In the settings, copy your **Client ID** and **Client Secret**.
+5. **Important:** Add `http://127.0.0.1:9999/callback` to the *Redirect URIs* in your Spotify App settings.
 
- uses the {__test_framework__} test framework. Run the test suite with:
+#### 3. Connect & Authorize 🔗
+1. Paste the **Client ID** and **Client Secret** into the widget's configuration fields.
+2. Click the **"Save Credentials"** button.
+3. A browser window will open automatically. Click **"Agree"** to grant the widget access to your playback control.
 
-**Using [npm](https://www.npmjs.com/):**
-```sh
-npm test
-```
+#### 4. Enjoy! 🎧
+The widget will now display your current track. You can play, pause, and skip songs directly from your desktop!
 
 ---
 
