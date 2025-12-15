@@ -1,0 +1,58 @@
+doctype html
+html
+    head
+        meta(charset="UTF-8")
+        title Spotify Widget
+        link(rel="stylesheet" href="css/style.css")
+        link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css")
+    body
+        main#app 
+        .card#card
+            span.glow
+            .inner
+                header
+                    h2 Spotify Widget 🎵
+                    //- Botones de cabecera
+                    div(style="display:flex; gap:10px;")
+                        button#settings-toggle-btn(style="background:none; border:none; color:rgba(255,255,255,0.5); cursor:pointer;")
+                            i.fa-solid.fa-gear
+                        button#close-btn(style="background:none; border:none; color:white; cursor:pointer;") 
+                            i.fa-solid.fa-xmark
+
+                .content-wrapper
+                    //- VISTA 1: CONFIGURACION (Inputs)
+                    #settings-view(style="display: none; text-align: left;")
+                        p(style="font-size:0.8em; color:#aaa; margin-bottom:15px;") Introduce tus claves de Spotify Developer:
+                        
+                        label(style="font-size:0.7em; color:#888;") Client ID
+                        input#client-id(type="text" style="width:100%; margin-bottom:10px; background:rgba(0,0,0,0.3); border:1px solid #444; color:white; padding:5px; border-radius:5px;")
+                        
+                        label(style="font-size:0.7em; color:#888;") Client Secret
+                        input#client-secret(type="password" style="width:100%; margin-bottom:15px; background:rgba(0,0,0,0.3); border:1px solid #444; color:white; padding:5px; border-radius:5px;")
+                        
+                        button#save-creds-btn.spotify-btn(style="width:100%; text-align:center;") Guardar Config 💾
+
+                    //- VISTA 2: LOGIN
+                    #login-view(style="text-align: center;")
+                        p Dale caña a la música
+                        button#login-btn.login-btn Conectar Spotify 
+                            i.fa-brands.fa-spotify
+
+                    //- VISTA 3: REPRODUCTOR
+                    #player-view(style="display: none; text-align: center;")
+                        img#album-art.album-cover(src="" alt="Album")
+                        div(style="height: 20px;") 
+                        .song-info
+                            h2#track-title Canción
+                            p#artist-name Artista
+                        
+                        .controls(style="margin-top: 15px; display: flex; justify-content: center; gap: 15px;")
+                            button#prev-btn: i.fa-solid.fa-backward-step
+                            button#play-btn: i.fa-solid.fa-play
+                            button#next-btn: i.fa-solid.fa-forward-step
+
+                        a#open-spotify.spotify-btn(href="#" target="_blank" style="margin-top: 20px; display:inline-block;") 
+                            | Abrir en Spotify 
+                            i.fa-solid.fa-up-right-from-square
+
+    script(src="js/app.js")
